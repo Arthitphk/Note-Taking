@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note Taking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+</head>
+<body>
+    <div class="container py-5" x-data="{ notes: '', status: '' }" x-init="() => {
+        notes = localStorage.getItem('notes') || '';
+    }">
+        <h1 class="mb-4">Note Taking App</h1>
+        <template x-if="status" >
+            <div class="alert alert-success" x-text="status"></div>
+        </template>
+        <form class="mb-3" @submit.prevent="() => {
+            localStorage.setItem('notes', notes);
+            status = `Notes saved successfully!(${new Date().toLocaleTimeString()})`;
+        }">
+            <textarea class="form-control" x-model="notes"  placeholder="Enter your note..." rows="3"></textarea>
+            <button class="btn btn-primary mt-3">Add Note</button>
+        </form>
+    </div>
+</body> 
+</html>
